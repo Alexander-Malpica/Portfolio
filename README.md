@@ -1,36 +1,150 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio 2025 · Alexander X. Malpica Pérez
 
-## Getting Started
+> A modern, bilingual software engineering portfolio built with **Next.js, TypeScript, and Material UI** to showcase projects, technical skills, certifications, and professional experience.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## ✨ Features
+
+- Dark / Light theme support
+- English / Spanish language switch
+- Project showcase with filtering and search
+- Technical stack visualization
+- Experience and certifications sections
+- Responsive design for all devices
+- Contact form powered by Resend API
+
+---
+
+## 🛠 Tech Stack
+
+### Frontend
+
+- Next.js (App Router)
+- React
+- TypeScript
+- Material UI
+
+### Backend / Services
+
+- Next.js API Routes
+- Resend (Email API)
+
+### Development Tools
+
+- ESLint
+- Prettier
+- GitHub
+- Vercel
+
+---
+
+## 🗂 Architecture
+
+```
+src
+├── app
+├── components
+├── data
+├── i18n
+├── types
+└── theme
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Key principles:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Clean architecture
+- Data separated from translations
+- Reusable components
+- Strong TypeScript typing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🌐 Internationalization
 
-To learn more about Next.js, take a look at the following resources:
+Custom i18n system supporting **English** and **Spanish**.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Translations are managed in:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+/i18n/en.ts
+/i18n/es.ts
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📁 Projects Section
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Featured projects
+- Filter by status & technology
+- Keyword search
+- Each project includes: live demo, GitHub repo, tech stack, and description
+
+---
+
+## 📬 Contact
+
+The contact form uses **Resend API** to send messages directly to the portfolio owner.
+
+Environment variables required:
+
+```env
+RESEND_API_KEY=
+CONTACT_FROM_EMAIL=
+CONTACT_TO_EMAIL=
+```
+
+---
+
+## 🚀 Deployment
+
+Designed to be deployed on **Vercel**.
+
+```bash
+npm run build
+npm run start
+```
+
+---
+
+## ✅ TODO
+
+### 📱 Mobile Responsiveness
+
+- [ ] Review typography scale on small screens
+- [ ] Fix any horizontal overflow / scroll issues
+- [ ] Optimize hero section layout for mobile
+
+### ⚡ Performance
+
+- [ ] Optimize images with `next/image` and proper `width`/`height`
+- [ ] Enable lazy loading for below-the-fold images
+- [ ] Add loading skeletons or suspense boundaries for dynamic sections
+- [ ] Minimize unused CSS / JavaScript bundles
+
+### ♿ Accessibility (a11y)
+
+- [ ] Add `aria-label` to icon-only buttons and links
+- [ ] Ensure keyboard navigation works across all interactive elements
+- [ ] Ensure focus styles are visible
+
+### 🎨 UI / UX Improvements
+
+- [ ] Add smooth page transition animations
+- [ ] Add scroll-reveal animations for sections
+- [ ] Add a loading screen or skeleton on initial load
+
+---
+
+## 👤 Author
+
+**Alexander Malpica**
+Computer Engineering – University of Puerto Rico Mayagüez
+
+Computer Engineering · Full Stack Development · Embedded Systems
+
+---
+
+## 📄 License
+
+MIT License
