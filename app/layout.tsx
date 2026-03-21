@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: "Alexander Malpica — Portfolio",
   description:
     "Portfolio of Alexander X. Malpica Pérez, Computer Engineering graduate specializing in Cyber-Physical Systems and Cybersecurity. Based in Puerto Rico.",
+  verification: {
+    google: "YYGctS0FHs9VsZKocRpKpla-eCoECyZvmDLenFaaTJg",
+  },
 };
 
 export default async function RootLayout({
