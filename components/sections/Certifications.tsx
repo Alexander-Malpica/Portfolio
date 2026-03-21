@@ -182,7 +182,10 @@ export default function Certifications() {
                       </Box>
                     </Stack>
 
-                    <Typography variant="h5" sx={{ fontWeight: 900, mb: 1 }}>
+                    <Typography
+                      variant="h3"
+                      sx={{ fontWeight: 900, mb: 1, fontSize: "1.5rem" }}
+                    >
                       {meta.name}
                     </Typography>
 
@@ -234,6 +237,7 @@ export default function Certifications() {
               border: "1px solid",
               borderColor: "divider",
             }}
+            aria-label="Previous certification"
           >
             <ChevronLeftIcon />
           </IconButton>
@@ -249,6 +253,7 @@ export default function Certifications() {
               border: "1px solid",
               borderColor: "divider",
             }}
+            aria-label="Next certification"
           >
             <ChevronRightIcon />
           </IconButton>
@@ -271,7 +276,10 @@ export default function Certifications() {
           }}
         >
           {selected?.name}
-          <IconButton onClick={handleClose}>
+          <IconButton
+            onClick={handleClose}
+            aria-label="Close certification modal"
+          >
             <CloseIcon />
           </IconButton>
         </DialogTitle>

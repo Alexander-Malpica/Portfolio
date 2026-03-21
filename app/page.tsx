@@ -9,7 +9,7 @@ import Footer from "@/components/sections/Footer";
 
 export default function Page() {
   return (
-    <>
+    <main>
       <Hero />
       <About />
       <Tools />
@@ -18,6 +18,6 @@ export default function Page() {
       <Certifications />
       <Contact />
       <Footer />
-    </>
+    </main>
   );
 }

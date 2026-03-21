@@ -1,22 +1,3 @@
-/**
- * Circuit Motion Component
- *
- * Description:
- * This component renders an animated SVG circuit board background using Framer Motion.
- * It features animated path drawing and pulsing circles at path endpoints,
- * creating a tech-themed visual effect for the hero section.
- *
- * TODO:
- * - [ ] Add color customization props (allow different themes)
- * - [ ] Implement performance optimization for lower-end devices
- * - [ ] Add option to disable animations (accessibility)
- * - [ ] Create different circuit patterns (variations)
- * - [ ] Add interactive hover effects on circuit paths
- * - [ ] Implement random path generation algorithm
- * - [ ] Add particle effects along the paths
- * - [ ] Optimize for reduced motion preferences
- */
-
 "use client";
 
 import { motion } from "framer-motion";

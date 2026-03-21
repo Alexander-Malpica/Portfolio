@@ -13,8 +13,8 @@ import {
   IconButton,
   Stack,
   Typography,
-  Dialog, // ✅ añadido para el lightbox
-  DialogContent, // ✅ añadido
+  Dialog,
+  DialogContent,
 } from "@mui/material";
 import {
   alpha,
@@ -26,8 +26,8 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import CloseIcon from "@mui/icons-material/Close"; // ✅ añadido para cerrar el modal
-import ZoomInIcon from "@mui/icons-material/ZoomIn"; // ✅ hint visual al hacer hover en la imagen
+import CloseIcon from "@mui/icons-material/Close";
+import ZoomInIcon from "@mui/icons-material/ZoomIn";
 
 import type { Project, ProjectStatus } from "@/types/portfolio";
 
@@ -59,15 +59,12 @@ export default function ProjectCard({
 }: ProjectCardProps) {
   const theme = useTheme();
 
-  // índice activo — compartido entre carousel y lightbox
   const [imgIdx, setImgIdx] = useState(0);
 
-  // ✅ estado del lightbox
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const hasImages = !!images?.length;
 
-  // navegación carousel
   const prevImage = (e: React.MouseEvent) => {
     e.stopPropagation();
     setImgIdx((p) => (p - 1 + images!.length) % images!.length);
@@ -78,7 +75,6 @@ export default function ProjectCard({
     setImgIdx((p) => (p + 1) % images!.length);
   };
 
-  // ✅ abrir lightbox en la imagen actual
   const openLightbox = (e: React.MouseEvent) => {
     e.stopPropagation();
     setLightboxOpen(true);
@@ -121,13 +117,12 @@ export default function ProjectCard({
       >
         {hasImages && (
           <Box sx={{ position: "relative" }}>
-            {/* ✅ Imagen clickeable — abre el lightbox */}
             <Box
               onClick={openLightbox}
               sx={{
                 cursor: "zoom-in",
                 position: "relative",
-                "&:hover .zoom-hint": { opacity: 1 }, // ✅ muestra hint al hacer hover
+                "&:hover .zoom-hint": { opacity: 1 },
               }}
             >
               <CardMedia
@@ -142,7 +137,6 @@ export default function ProjectCard({
                 }}
               />
 
-              {/* ✅ Overlay con icono de zoom — visible solo en hover */}
               <Box
                 className="zoom-hint"
                 sx={{
@@ -160,7 +154,6 @@ export default function ProjectCard({
               </Box>
             </Box>
 
-            {/* Controles carousel — solo si hay más de 1 imagen */}
             {images!.length > 1 && (
               <>
                 <IconButton
@@ -175,6 +168,7 @@ export default function ProjectCard({
                     color: "white",
                     "&:hover": { bgcolor: "rgba(0,0,0,0.65)" },
                   }}
+                  aria-label="Previous image"
                 >
                   <ChevronLeftIcon fontSize="small" />
                 </IconButton>
@@ -191,11 +185,11 @@ export default function ProjectCard({
                     color: "white",
                     "&:hover": { bgcolor: "rgba(0,0,0,0.65)" },
                   }}
+                  aria-label="Next image"
                 >
                   <ChevronRightIcon fontSize="small" />
                 </IconButton>
 
-                {/* Dots indicadores */}
                 <Stack
                   direction="row"
                   spacing={0.5}
@@ -245,8 +239,8 @@ export default function ProjectCard({
           >
             <Box sx={{ minWidth: 0 }}>
               <Typography
-                variant="h6"
-                sx={{ fontWeight: 700, lineHeight: 1.1 }}
+                variant="h3"
+                sx={{ fontWeight: 700, lineHeight: 1.1, fontSize: "1.25rem" }}
               >
                 {title}
               </Typography>
@@ -344,6 +338,7 @@ export default function ProjectCard({
               target="_blank"
               rel="noopener noreferrer"
               startIcon={<OpenInNewIcon />}
+              aria-label={`View live demo of ${title}`}
             >
               Live
             </Button>
@@ -357,6 +352,7 @@ export default function ProjectCard({
               target="_blank"
               rel="noopener noreferrer"
               startIcon={<GitHubIcon />}
+              aria-label={`View source code of ${title} on GitHub`}
             >
               Code
             </Button>
@@ -366,7 +362,6 @@ export default function ProjectCard({
         </CardActions>
       </Card>
 
-      {/* ✅ Lightbox — fondo oscuro con blur, imagen completa, navegación y contador */}
       {hasImages && (
         <Dialog
           open={lightboxOpen}
@@ -386,7 +381,6 @@ export default function ProjectCard({
             },
           }}
         >
-          {/* ✅ Botón cerrar — flotante encima del modal */}
           <IconButton
             onClick={closeLightbox}
             sx={{
@@ -397,12 +391,12 @@ export default function ProjectCard({
               bgcolor: "rgba(255,255,255,0.1)",
               "&:hover": { bgcolor: "rgba(255,255,255,0.2)" },
             }}
+            aria-label="Close modal"
           >
             <CloseIcon />
           </IconButton>
 
           <DialogContent sx={{ p: 0, position: "relative", lineHeight: 0 }}>
-            {/* Imagen a tamaño completo */}
             <Box
               component="img"
               src={images![imgIdx]}
@@ -415,7 +409,6 @@ export default function ProjectCard({
               }}
             />
 
-            {/* ✅ Navegación dentro del lightbox — solo si hay más de 1 imagen */}
             {images!.length > 1 && (
               <>
                 <IconButton
@@ -429,6 +422,7 @@ export default function ProjectCard({
                     color: "white",
                     "&:hover": { bgcolor: "rgba(0,0,0,0.8)" },
                   }}
+                  aria-label="Previous image"
                 >
                   <ChevronLeftIcon />
                 </IconButton>
@@ -444,11 +438,11 @@ export default function ProjectCard({
                     color: "white",
                     "&:hover": { bgcolor: "rgba(0,0,0,0.8)" },
                   }}
+                  aria-label="Next image"
                 >
                   <ChevronRightIcon />
                 </IconButton>
 
-                {/* ✅ Contador "2 / 4" */}
                 <Box
                   sx={{
                     position: "absolute",

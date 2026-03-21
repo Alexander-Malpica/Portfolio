@@ -35,7 +35,6 @@ function TechBadge({ item }: { item: TechItem }) {
         },
       }}
     >
-      {/* If it is a logo */}
       {item.logo && (
         <Box
           component="img"
@@ -103,7 +102,10 @@ export default function ToolsTechnologies() {
                         : theme.palette.background.paper,
                   }}
                 >
-                  <Typography variant="h6" sx={{ fontWeight: 800, mb: 0.5 }}>
+                  <Typography
+                    variant="h3"
+                    sx={{ fontWeight: 800, fontSize: "1.25rem", mb: 0.5 }}
+                  >
                     {meta.title}
                   </Typography>
 

@@ -111,7 +111,10 @@ export default function ContactMe() {
             }}
           >
             <CardContent>
-              <Typography variant="h6" sx={{ fontWeight: 900, mb: 2 }}>
+              <Typography
+                variant="h3"
+                sx={{ fontWeight: 900, mb: 5, fontSize: "1.5rem" }}
+              >
                 {t.contact.sendMessage}
               </Typography>
 

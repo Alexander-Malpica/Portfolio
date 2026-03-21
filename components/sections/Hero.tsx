@@ -153,7 +153,7 @@ export default function HeroPage() {
           transition={{ duration: 0.6, delay: 0.3 }}
         >
           <Typography
-            variant="h3"
+            variant="h2"
             color="text.primary"
             align="center"
             sx={{

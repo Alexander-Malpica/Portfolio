@@ -129,7 +129,16 @@ export default function AboutSection() {
                     <Box sx={{ color: "secondary.main", display: "flex" }}>
                       {p.icon}
                     </Box>
-                    <Typography variant="h6">{p.title}</Typography>
+                    <Typography
+                      variant="h3"
+                      sx={{
+                        fontWeight: 800,
+                        fontSize: "1rem",
+                        lineHeight: 1.25,
+                      }}
+                    >
+                      {p.title}
+                    </Typography>
                   </Stack>
                   <Typography variant="body2" color="text.secondary">
                     {p.desc}
