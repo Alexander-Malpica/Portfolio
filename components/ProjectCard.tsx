@@ -22,6 +22,7 @@ import {
   useTheme,
 } from "@mui/material/styles";
 import Image from "next/image";
+import Skeleton from "@mui/material/Skeleton";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
@@ -67,11 +68,13 @@ export default function ProjectCard({
 
   const prevImage = (e: React.MouseEvent) => {
     e.stopPropagation();
+    setImgLoaded(false);
     setImgIdx((p) => (p - 1 + images!.length) % images!.length);
   };
 
   const nextImage = (e: React.MouseEvent) => {
     e.stopPropagation();
+    setImgLoaded(false);
     setImgIdx((p) => (p + 1) % images!.length);
   };
 
@@ -88,6 +91,8 @@ export default function ProjectCard({
       "In Development": "warning",
       Archived: "default",
     };
+
+  const [imgLoaded, setImgLoaded] = useState(false);
 
   return (
     <>
@@ -126,13 +131,43 @@ export default function ProjectCard({
                 "&:hover .zoom-hint": { opacity: 1 },
               }}
             >
+              {/* Skeleton shown while image loads */}
+              {!imgLoaded && (
+                <Skeleton
+                  variant="rectangular"
+                  width="100%"
+                  height={200}
+                  sx={{
+                    position: "absolute",
+                    inset: 0,
+                    zIndex: 1,
+                    bgcolor:
+                      theme.palette.mode === "dark"
+                        ? "rgba(255,255,255,0.06)"
+                        : "rgba(37,99,235,0.06)",
+                    "&::after": {
+                      background: `linear-gradient(90deg, transparent, ${
+                        theme.palette.mode === "dark"
+                          ? "rgba(255,255,255,0.04)"
+                          : "rgba(37,99,235,0.04)"
+                      }, transparent)`,
+                    },
+                  }}
+                />
+              )}
+
               <Image
                 src={images![imgIdx]}
                 alt={`${title} preview ${imgIdx + 1}`}
-                fill // fills the parent Box
+                fill
                 sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 369px"
-                style={{ objectFit: "cover" }}
+                style={{
+                  objectFit: "cover",
+                  opacity: imgLoaded ? 1 : 0,
+                  transition: "opacity 0.3s ease",
+                }}
                 priority={imgIdx === 0}
+                onLoad={() => setImgLoaded(true)}
               />
 
               <Box
