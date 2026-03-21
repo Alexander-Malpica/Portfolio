@@ -23,8 +23,8 @@ export function getTheme(mode: "light" | "dark") {
     textSecondary: "rgba(234,242,255,0.72)",
 
     // Brand
-    primary: "#3B82F6", // slightly brighter than 2563EB in dark mode
-    secondary: "#22D3EE", // cyan accent
+    primary: "#60A5FA",
+    secondary: "#22D3EE",
   };
 
   return createTheme({

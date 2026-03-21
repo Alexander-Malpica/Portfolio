@@ -99,8 +99,12 @@ export default function ExperiencePage() {
                   >
                     <Stack spacing={0.75}>
                       <Typography
-                        variant="h6"
-                        sx={{ fontWeight: 800, lineHeight: 1.25 }}
+                        variant="h3"
+                        sx={{
+                          fontWeight: 800,
+                          lineHeight: 1.25,
+                          fontSize: "1.25rem",
+                        }}
                       >
                         {meta.title}
                       </Typography>
