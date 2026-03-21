@@ -200,7 +200,7 @@ export default function Certifications() {
                         mb: 3,
                         fontWeight: 600,
                         color: "text.primary",
-                        opacity: 0.75,
+                        opacity: 0.85,
                       }}
                     >
                       {meta.issuer}
@@ -217,10 +217,10 @@ export default function Certifications() {
                         label={meta.year}
                         sx={{
                           fontWeight: 700,
-                          backgroundColor: "primary.main",
+                          backgroundColor: "#1D4ED8",
                           color: "white",
                           "& .MuiChip-label": {
-                            color: "#0B1220",
+                            color: "#FFFFFF",
                           },
                         }}
                       />
@@ -229,10 +229,11 @@ export default function Certifications() {
                           label={meta.expiration}
                           sx={{
                             fontWeight: 700,
+                            backgroundColor: "#1D4ED8",
+                            color: "white",
                             "& .MuiChip-label": {
-                              color: "#0B1220",
+                              color: "#FFFFFF",
                             },
-                            backgroundColor: "primary.main",
                           }}
                         />
                       ) : (
