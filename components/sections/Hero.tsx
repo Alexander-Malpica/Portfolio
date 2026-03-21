@@ -127,7 +127,7 @@ export default function HeroPage() {
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           <Typography
-            variant="h2"
+            variant="h1"
             fontWeight="bold"
             color="text.primary"
             sx={{

@@ -52,6 +52,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "portfolio",
+    liveDemoUrl: "https://alexander-malpica-portfolio.vercel.app/",
+    codeUrl: "https://github.com/Alexander-Malpica/Portfolio",
     techStack: ["Next.js", "TypeScript", "MUI"],
     status: "In Development",
     images: [

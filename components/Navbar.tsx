@@ -29,38 +29,51 @@ type NavItem = {
   align?: "top" | "center";
 };
 
-function useActiveSection(ids: string[], offsetPx = 96) {
+function useActiveSection(ids: string[], items: NavItem[]) {
   const [active, setActive] = useState<string>(ids[0] ?? "");
 
   useEffect(() => {
     if (!ids.length) return;
 
-    const els = ids
-      .map((id) => document.getElementById(id))
-      .filter(Boolean) as HTMLElement[];
+    const getActive = () => {
+      const viewportMid = window.innerHeight / 2;
+      const navHeight = 96 + 32;
 
-    if (!els.length) return;
+      const sections = ids
+        .map((id) => {
+          const el = document.getElementById(id);
+          if (!el) return null;
+          const rect = el.getBoundingClientRect();
+          const item = items.find((i) => i.href === `#${id}`);
 
-    const obs = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort(
-            (a, b) => (b.intersectionRatio ?? 0) - (a.intersectionRatio ?? 0),
-          )[0];
+          // ✅ Si la sección usa align="top", compara desde el top
+          // Si no, compara desde el centro
+          const refPoint =
+            item?.align === "top"
+              ? rect.top + navHeight // qué tan cerca está el top de la sección del navbar
+              : rect.top + rect.height / 2; // centro de la sección
 
-        if (visible?.target?.id) setActive(visible.target.id);
-      },
-      {
-        root: null,
-        rootMargin: `-${offsetPx}px 0px -55% 0px`,
-        threshold: [0.15, 0.25, 0.35, 0.5, 0.7],
-      },
-    );
+          const target = item?.align === "top" ? navHeight : viewportMid;
 
-    els.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
-  }, [ids, offsetPx]);
+          return { id, distance: Math.abs(refPoint - target) };
+        })
+        .filter(Boolean) as { id: string; distance: number }[];
+
+      const closest = sections.reduce((a, b) =>
+        a.distance < b.distance ? a : b,
+      );
+
+      if (closest) setActive(closest.id);
+    };
+
+    getActive();
+    window.addEventListener("scroll", getActive, { passive: true });
+    window.addEventListener("resize", getActive, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", getActive);
+      window.removeEventListener("resize", getActive);
+    };
+  }, [ids, items]);
 
   return active;
 }
@@ -110,10 +123,11 @@ export default function Navbar() {
     [items],
   );
 
-  const activeId = useActiveSection(sectionIds);
+  const activeId = useActiveSection(sectionIds, items);
 
   return (
     <AppBar
+      component="nav"
       position="fixed"
       elevation={20}
       sx={{
@@ -194,7 +208,7 @@ export default function Navbar() {
                 borderRadius: 2,
               }}
             >
-              {mode === "dark" ? <LightModeIcon /> : <DarkModeIcon />}
+              {mode === "dark" ? <DarkModeIcon /> : <LightModeIcon />}
             </IconButton>
 
             <Button

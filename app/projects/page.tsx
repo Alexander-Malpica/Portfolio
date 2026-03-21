@@ -157,7 +157,14 @@ export default function AllProjectsPage() {
           sx={{ mb: { xs: 3, md: 4 } }}
         >
           <Box>
-            <Typography variant="h2" sx={{ mb: 1, fontWeight: 800 }}>
+            <Typography
+              variant="h1"
+              sx={{
+                mb: 1,
+                fontWeight: 800,
+                fontSize: { xs: "2rem", md: "2.5rem" },
+              }}
+            >
               {t.projects.allProjectsTitle}
             </Typography>
             <Typography

@@ -3,6 +3,13 @@ import Navbar from "@/components/Navbar";
 import ThemeRegistry from "@/components/ThemeRegistry";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import { cookies } from "next/headers";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Alexander Malpica — Portfolio",
+  description:
+    "Portfolio of Alexander X. Malpica Pérez, Computer Engineering graduate specializing in Cyber-Physical Systems and Cybersecurity. Based in Puerto Rico.",
+};
 
 export default async function RootLayout({
   children,
@@ -13,7 +20,7 @@ export default async function RootLayout({
   const lang = cookieStore.get("lang")?.value === "es" ? "es" : "en";
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={lang} suppressHydrationWarning>
       <body>
         <AppRouterCacheProvider>
           <ThemeRegistry>

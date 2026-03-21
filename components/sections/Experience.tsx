@@ -37,7 +37,7 @@ export default function ExperiencePage() {
       <Container maxWidth="lg">
         {/* Header */}
         <Box sx={{ mb: { xs: 3, md: 4 } }}>
-          <Typography variant="h2" sx={{ mb: 1, fontWeight: 700 }}>
+          <Typography variant="h2" sx={{ mb: 1, fontWeight: 800 }}>
             {t.experience.title}
           </Typography>
           <Typography variant="body1" color="text.secondary">

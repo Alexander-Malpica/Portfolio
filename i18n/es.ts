@@ -8,7 +8,7 @@ export const es: TranslationSchema = {
     projects: "Proyectos",
     experience: "Experiencia",
     certifications: "Certificaciones",
-    contact: "Contacto",
+    contact: "Contáctame",
   },
 
   hero: {
