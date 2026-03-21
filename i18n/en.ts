@@ -153,6 +153,15 @@ export const en: TranslationSchema = {
   },
 
   experienceItems: {
+    "boston-scientific": {
+      title: "Boston Scientific – Ingevity Area",
+      subtitle: "Manufacturer",
+      highlights: [
+        "Executed manufacturing operations following Global SOPs and Good Documentation Practices (GDP) under FDA 21 CFR Part 11 compliance standards.",
+        "Operated and monitored MES (Manufacturing Execution System) and PIA (Process Integrated Automation) to maintain traceability, process control, and batch integrity.",
+        "Completed TRS system training to support product quality, documentation accuracy, and adherence to regulatory requirements.",
+      ],
+    },
     "pet-register": {
       title: "Pet Register - Zeta Minus One",
       subtitle: "Frontend Developer",

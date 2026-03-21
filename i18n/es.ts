@@ -157,6 +157,15 @@ export const es: TranslationSchema = {
   },
 
   experienceItems: {
+    "boston-scientific": {
+      title: "Boston Scientific – Ingevity Area",
+      subtitle: "Manufacturero",
+      highlights: [
+        "Ejecuté operaciones de manufactura siguiendo SOPs globales y Buenas Prácticas de Documentación (GDP) bajo los estándares de cumplimiento FDA 21 CFR Part 11.",
+        "Operé y monitorié el MES (Manufacturing Execution System) y PIA (Process Integrated Automation) para garantizar trazabilidad, control de procesos e integridad de lotes.",
+        "Completé entrenamiento en el sistema TRS para apoyar la calidad del producto, precisión documental y cumplimiento de requisitos regulatorios.",
+      ],
+    },
     "pet-register": {
       title: "Pet Register - Zeta Minus One",
       subtitle: "Desarrollador Frontend",
