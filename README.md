@@ -107,35 +107,6 @@ npm run start
 
 ---
 
-## ✅ TODO
-
-### 📱 Mobile Responsiveness
-
-- [ ] Review typography scale on small screens
-- [ ] Fix any horizontal overflow / scroll issues
-- [ ] Optimize hero section layout for mobile
-
-### ⚡ Performance
-
-- [ ] Optimize images with `next/image` and proper `width`/`height`
-- [ ] Enable lazy loading for below-the-fold images
-- [ ] Add loading skeletons or suspense boundaries for dynamic sections
-- [ ] Minimize unused CSS / JavaScript bundles
-
-### ♿ Accessibility (a11y)
-
-- [ ] Add `aria-label` to icon-only buttons and links
-- [ ] Ensure keyboard navigation works across all interactive elements
-- [ ] Ensure focus styles are visible
-
-### 🎨 UI / UX Improvements
-
-- [ ] Add smooth page transition animations
-- [ ] Add scroll-reveal animations for sections
-- [ ] Add a loading screen or skeleton on initial load
-
----
-
 ## 👤 Author
 
 **Alexander Malpica**
