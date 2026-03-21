@@ -25,6 +25,9 @@ export default async function RootLayout({
   return (
     <html lang={lang} suppressHydrationWarning>
       <body>
+        <a href="#home" className="skip-link">
+          Skip to main content
+        </a>
         <AppRouterCacheProvider>
           <ThemeRegistry>
             <LanguageRegistry initialLang={lang}>

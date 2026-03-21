@@ -128,6 +128,13 @@ export function getTheme(mode: "light" | "dark") {
 
       MuiButton: {
         styleOverrides: {
+          root: {
+            // Ensure focus is visible on all buttons
+            "&:focus-visible": {
+              outline: `3px solid ${isDark ? dark.primary : light.primary}`,
+              outlineOffset: "3px",
+            },
+          },
           containedPrimary: {
             // Ensure text contrast on contained buttons
             color: isDark ? "#0B1220" : "#FFFFFF",
@@ -196,6 +203,18 @@ export function getTheme(mode: "light" | "dark") {
                   ? alpha(dark.primary, 0.85)
                   : alpha(light.primary, 0.85),
               },
+            },
+          },
+        },
+      },
+      MuiButtonBase: {
+        styleOverrides: {
+          root: {
+            // Visible focus ring for keyboard navigation on all clickable elements
+            "&:focus-visible": {
+              outline: `3px solid ${isDark ? dark.primary : light.primary}`,
+              outlineOffset: "3px",
+              borderRadius: "4px",
             },
           },
         },

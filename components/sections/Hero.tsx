@@ -135,12 +135,11 @@ export default function HeroPage() {
                 xs: "2.5rem",
                 sm: "3.5rem",
                 md: "4.5rem",
-                lg: "5rem",
               },
               lineHeight: 1.1,
               px: { xs: 1, md: 0 },
               mx: "auto",
-              maxWidth: { xs: 560, md: 900 },
+              maxWidth: { xs: 560, md: 1000 },
             }}
           >
             Alexander X. Malpica Pérez
