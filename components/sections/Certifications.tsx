@@ -184,15 +184,24 @@ export default function Certifications() {
 
                     <Typography
                       variant="h3"
-                      sx={{ fontWeight: 900, mb: 1, fontSize: "1.5rem" }}
+                      sx={{
+                        fontWeight: 900,
+                        mb: 1,
+                        fontSize: "1.5rem",
+                        color: "text.primary",
+                      }}
                     >
                       {meta.name}
                     </Typography>
 
                     <Typography
                       variant="body1"
-                      color="text.secondary"
-                      sx={{ mb: 3, fontWeight: 600 }}
+                      sx={{
+                        mb: 3,
+                        fontWeight: 600,
+                        color: "text.primary",
+                        opacity: 0.75,
+                      }}
                     >
                       {meta.issuer}
                     </Typography>
@@ -206,14 +215,25 @@ export default function Certifications() {
                     >
                       <Chip
                         label={meta.year}
-                        color="primary"
-                        sx={{ fontWeight: 700 }}
+                        sx={{
+                          fontWeight: 700,
+                          backgroundColor: "primary.main",
+                          color: "white",
+                          "& .MuiChip-label": {
+                            color: "#0B1220",
+                          },
+                        }}
                       />
                       {meta.expiration !== undefined ? (
                         <Chip
                           label={meta.expiration}
-                          color="primary"
-                          sx={{ fontWeight: 700 }}
+                          sx={{
+                            fontWeight: 700,
+                            "& .MuiChip-label": {
+                              color: "#0B1220",
+                            },
+                            backgroundColor: "primary.main",
+                          }}
                         />
                       ) : (
                         ""
