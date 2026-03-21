@@ -37,7 +37,14 @@ export default function ExperiencePage() {
       <Container maxWidth="lg">
         {/* Header */}
         <Box sx={{ mb: { xs: 3, md: 4 } }}>
-          <Typography variant="h2" sx={{ mb: 1, fontWeight: 800 }}>
+          <Typography
+            variant="h2"
+            sx={{
+              mb: 1,
+              fontWeight: 800,
+              fontSize: { xs: "2.5rem", sm: "3rem", md: "3.75rem" },
+            }}
+          >
             {t.experience.title}
           </Typography>
           <Typography variant="body1" color="text.secondary">
@@ -68,7 +75,7 @@ export default function ExperiencePage() {
             const meta = t.experienceItems[item.id];
             return (
               <TimelineItem key={`${meta.title}-${index}`}>
-                <TimelineSeparator sx={{ ml: 1 }}>
+                <TimelineSeparator sx={{ ml: { xs: 0, sm: 1 } }}>
                   <TimelineConnector />
                   <TimelineDot color="primary" />
 

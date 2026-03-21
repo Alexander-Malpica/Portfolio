@@ -27,7 +27,14 @@ export default function ProjectsPage() {
       <Container maxWidth="lg">
         {/* Header */}
         <Box sx={{ mb: { xs: 3, md: 4 } }}>
-          <Typography variant="h2" sx={{ mb: 1, fontWeight: 800 }}>
+          <Typography
+            variant="h2"
+            sx={{
+              mb: 1,
+              fontWeight: 800,
+              fontSize: { xs: "2.5rem", sm: "3rem", md: "3.75rem" },
+            }}
+          >
             {t.projects.title}
           </Typography>
           <Typography

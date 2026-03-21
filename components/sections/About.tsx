@@ -42,10 +42,17 @@ export default function AboutSection() {
       }}
     >
       <Container maxWidth="lg">
-        <Typography variant="h2" sx={{ mb: 1, fontWeight: 800 }}>
-          {t.navbar.about}
+        <Typography
+          variant="h2"
+          sx={{
+            mb: 1,
+            fontWeight: 800,
+            fontSize: { xs: "2.5rem", sm: "3rem", md: "3.75rem" },
+          }}
+        >
+          {t.about.title}
         </Typography>
-        <Grid container spacing={6} alignItems="center">
+        <Grid container spacing={{ xs: 1, md: 6 }} alignItems="center">
           {/* LEFT SIDE – Bio + Education */}
           <Grid item xs={12} md={6}>
             <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
@@ -61,7 +68,7 @@ export default function AboutSection() {
               elevation={0}
               sx={{
                 p: 2.5,
-                mb: 3,
+                mb: { xs: 1, md: 3 },
                 borderRadius: 2,
                 border: `1px solid ${theme.palette.divider}`,
                 backgroundColor:

@@ -25,7 +25,6 @@ import { useLanguage } from "@/components/LanguageRegistry";
 import { PROJECTS } from "@/data";
 import type { ProjectStatus } from "@/types/portfolio";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
 type StatusFilter = "All" | ProjectStatus;
 type CategoryFilter =
   | "All"
@@ -35,7 +34,6 @@ type CategoryFilter =
   | "Mobile"
   | "DevOps";
 
-// ─── Category → tech keyword map ─────────────────────────────────────────────
 const CATEGORY_TECH_MAP: Record<Exclude<CategoryFilter, "All">, string[]> = {
   Frontend: [
     "React",
@@ -93,7 +91,6 @@ const CATEGORY_OPTIONS: CategoryFilter[] = [
   "DevOps",
 ];
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
 function normalize(s: string) {
   return s.toLowerCase().trim();
 }
@@ -106,7 +103,6 @@ function matchesCategory(techStack: string[], cat: CategoryFilter): boolean {
   );
 }
 
-// ─── Page ─────────────────────────────────────────────────────────────────────
 export default function AllProjectsPage() {
   const theme = useTheme();
   const { t } = useLanguage();
@@ -130,13 +126,13 @@ export default function AllProjectsPage() {
   };
 
   const handleBack = () => {
-    router.push("/"); // URL queda como "/"
+    router.push("/");
     setTimeout(() => {
       const el = document.getElementById("projects");
       if (!el) return;
       const top = el.getBoundingClientRect().top + window.scrollY - 84;
       window.scrollTo({ top, behavior: "smooth" });
-    }, 300); // espera a que la navegación termine
+    }, 300);
   };
 
   return (
@@ -148,7 +144,6 @@ export default function AllProjectsPage() {
       }}
     >
       <Container maxWidth="lg">
-        {/* ── Header ── */}
         <Stack
           direction={{ xs: "column", sm: "row" }}
           alignItems={{ xs: "flex-start", sm: "center" }}
@@ -186,6 +181,7 @@ export default function AllProjectsPage() {
               px: 3,
               flexShrink: 0,
               boxShadow: "none",
+              width: { xs: "100%", sm: "auto" },
             }}
           >
             {t.projects.backToHome}
@@ -207,8 +203,8 @@ export default function AllProjectsPage() {
         >
           {/* Top row: category chips (left) + status (right) */}
           <Stack
-            direction="row"
-            alignItems="center"
+            direction={{ xs: "column", sm: "row" }}
+            alignItems={{ xs: "stretch", sm: "center" }}
             justifyContent="space-between"
             flexWrap="wrap"
             gap={1.5}
@@ -225,10 +221,10 @@ export default function AllProjectsPage() {
                 "& .MuiToggleButtonGroup-grouped": {
                   border: `1px solid ${theme.palette.divider} !important`,
                   borderRadius: "20px !important",
-                  px: 2.5,
+                  px: { xs: 1.5, sm: 2.5 },
                   py: 0.75,
                   fontWeight: 700,
-                  fontSize: "0.85rem",
+                  fontSize: { xs: "0.75rem", sm: "0.85rem" },
                   textTransform: "none",
                   transition: "all 0.15s ease",
                 },
@@ -246,7 +242,10 @@ export default function AllProjectsPage() {
               ))}
             </ToggleButtonGroup>
 
-            <FormControl size="small" sx={{ minWidth: 160 }}>
+            <FormControl
+              size="small"
+              sx={{ minWidth: 160, width: { xs: "100%", sm: "auto" } }}
+            >
               <InputLabel id="status-filter-label">Status</InputLabel>
               <Select
                 labelId="status-filter-label"

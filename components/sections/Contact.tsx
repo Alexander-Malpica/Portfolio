@@ -82,7 +82,13 @@ export default function ContactMe() {
       <Container maxWidth="lg">
         {/* Header */}
         <Box sx={{ mb: 6 }}>
-          <Typography variant="h2" sx={{ fontWeight: 800 }}>
+          <Typography
+            variant="h2"
+            sx={{
+              fontWeight: 800,
+              fontSize: { xs: "2.5rem", sm: "3rem", md: "3.75rem" },
+            }}
+          >
             {t.contact.title}
           </Typography>
           <Typography

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import {
   Box,
   Typography,
@@ -34,6 +34,7 @@ export default function Certifications() {
   const [selected, setSelected] = useState<Certification | null>(null);
   const theme = useTheme();
   const { t } = useLanguage();
+  const touchStartX = useRef<number | null>(null);
 
   const nextSlide = () =>
     setActiveIdx((prev) => (prev + 1) % CERTIFICATIONS.length);
@@ -53,6 +54,23 @@ export default function Certifications() {
     setSelected(null);
   };
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const diff = touchStartX.current - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) {
+        nextSlide();
+      } else {
+        prevSlide();
+      }
+    }
+    touchStartX.current = null;
+  };
+
   return (
     <Box
       id="certifications"
@@ -65,7 +83,14 @@ export default function Certifications() {
       <Container maxWidth="lg">
         {/* Header */}
         <Box sx={{ mb: 6, textAlign: "left" }}>
-          <Typography variant="h2" sx={{ fontWeight: 800 }}>
+          <Typography
+            variant="h2"
+            sx={{
+              fontWeight: 800,
+              fontSize: { xs: "2rem", sm: "3rem", md: "3.75rem" },
+              overflow: "hidden",
+            }}
+          >
             {t.certifications.title}
           </Typography>
 
@@ -77,6 +102,8 @@ export default function Certifications() {
         {/* Carousel */}
         <Box sx={{ position: "relative", py: 4 }}>
           <Box
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
             sx={{
               display: "flex",
               justifyContent: "center",
@@ -250,6 +277,7 @@ export default function Certifications() {
           <IconButton
             onClick={prevSlide}
             sx={{
+              display: { xs: "none", md: "flex" },
               position: "absolute",
               left: -50,
               top: "50%",
@@ -266,6 +294,7 @@ export default function Certifications() {
           <IconButton
             onClick={nextSlide}
             sx={{
+              display: { xs: "none", md: "flex" },
               position: "absolute",
               right: -50,
               top: "50%",
@@ -278,6 +307,29 @@ export default function Certifications() {
           >
             <ChevronRightIcon />
           </IconButton>
+
+          {/* Swipe hint — only visible on mobile */}
+          <Box
+            sx={{
+              display: { xs: "flex", md: "none" }, // 👈 only on mobile
+              justifyContent: "center",
+              mt: 2,
+              gap: 1,
+            }}
+          >
+            {CERTIFICATIONS.map((_, i) => (
+              <Box
+                key={i}
+                sx={{
+                  width: i === activeIdx ? 16 : 6,
+                  height: 6,
+                  borderRadius: 999,
+                  bgcolor: i === activeIdx ? "primary.main" : "divider",
+                  transition: "all 0.25s ease",
+                }}
+              />
+            ))}
+          </Box>
         </Box>
       </Container>
 

@@ -132,9 +132,10 @@ export default function HeroPage() {
             color="text.primary"
             sx={{
               fontSize: {
-                xs: "clamp(28px, 6vw, 40px)",
-                sm: "clamp(36px, 5vw, 54px)",
-                md: "clamp(44px, 4vw, 64px)",
+                xs: "2.5rem",
+                sm: "3.5rem",
+                md: "4.5rem",
+                lg: "5rem",
               },
               lineHeight: 1.1,
               px: { xs: 1, md: 0 },

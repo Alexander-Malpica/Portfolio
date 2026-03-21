@@ -46,12 +46,10 @@ function useActiveSection(ids: string[], items: NavItem[]) {
           const rect = el.getBoundingClientRect();
           const item = items.find((i) => i.href === `#${id}`);
 
-          // ✅ Si la sección usa align="top", compara desde el top
-          // Si no, compara desde el centro
           const refPoint =
             item?.align === "top"
-              ? rect.top + navHeight // qué tan cerca está el top de la sección del navbar
-              : rect.top + rect.height / 2; // centro de la sección
+              ? rect.top + navHeight
+              : rect.top + rect.height / 2;
 
           const target = item?.align === "top" ? navHeight : viewportMid;
 
@@ -59,9 +57,14 @@ function useActiveSection(ids: string[], items: NavItem[]) {
         })
         .filter(Boolean) as { id: string; distance: number }[];
 
+      // Guard against empty array before reduce
+      if (sections.length === 0) return;
+
       const closest = sections.reduce((a, b) =>
         a.distance < b.distance ? a : b,
       );
+
+      if (closest) setActive(closest.id);
 
       if (closest) setActive(closest.id);
     };
@@ -86,9 +89,13 @@ function scrollToHash(href: string, align?: "top" | "center") {
 
   const NAV_HEIGHT = 84;
   const elRect = el.getBoundingClientRect();
+  // On mobile (< 768px), always scroll to top of section
+  const isMobile = window.innerWidth < 768;
+  const effectiveAlign = isMobile ? "top" : (align ?? "center");
+
   let top: number;
 
-  if (align === "top") {
+  if (effectiveAlign === "top") {
     top = elRect.top + window.scrollY - NAV_HEIGHT - 32;
   } else {
     const elCenter = elRect.top + window.scrollY + elRect.height / 2;
@@ -145,12 +152,14 @@ export default function Navbar() {
           >
             <Typography
               variant="h6"
+              noWrap
               sx={{
                 fontWeight: 900,
                 letterSpacing: 0.3,
                 color: "text.primary",
                 display: "flex",
                 alignItems: "center",
+                fontSize: { xs: "0.95rem", sm: "1.25rem" },
                 gap: 1,
               }}
             >
