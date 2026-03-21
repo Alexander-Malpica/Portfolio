@@ -215,7 +215,7 @@ export default function Certifications() {
                         fontWeight: 900,
                         mb: 1,
                         fontSize: "1.5rem",
-                        color: "text.primary",
+                        color: theme.palette.text.primary,
                       }}
                     >
                       {meta.name}
@@ -226,7 +226,7 @@ export default function Certifications() {
                       sx={{
                         mb: 3,
                         fontWeight: 600,
-                        color: "text.primary",
+                        color: theme.palette.text.primary,
                         opacity: 0.85,
                       }}
                     >
