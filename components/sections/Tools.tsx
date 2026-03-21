@@ -6,6 +6,7 @@ import { alpha, useTheme } from "@mui/material/styles";
 import type { TechItem } from "@/types/portfolio";
 import { TECH_STACK } from "@/data";
 import { useLanguage } from "../LanguageRegistry";
+import Image from "next/image";
 
 function TechBadge({ item }: { item: TechItem }) {
   const theme = useTheme();
@@ -37,17 +38,16 @@ function TechBadge({ item }: { item: TechItem }) {
     >
       {item.logo && (
         <Box
-          component="img"
-          src={item.logo}
-          alt={`${item.name} logo`}
-          loading="lazy"
-          sx={{
-            width: 18,
-            height: 18,
-            objectFit: "contain",
-            opacity: isDark ? 0.95 : 1,
-          }}
-        />
+          sx={{ width: 18, height: 18, position: "relative", flexShrink: 0 }}
+        >
+          <Image
+            src={item.logo}
+            alt={`${item.name} logo`}
+            fill
+            sizes="18px"
+            style={{ objectFit: "contain", opacity: isDark ? 0.95 : 1 }}
+          />
+        </Box>
       )}
 
       <Typography variant="body2" sx={{ fontWeight: 600 }}>

@@ -7,7 +7,6 @@ import {
   Card,
   CardActions,
   CardContent,
-  CardMedia,
   Chip,
   Button,
   IconButton,
@@ -22,6 +21,7 @@ import {
   type Theme,
   useTheme,
 } from "@mui/material/styles";
+import Image from "next/image";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
@@ -122,19 +122,17 @@ export default function ProjectCard({
               sx={{
                 cursor: "zoom-in",
                 position: "relative",
+                height: 200,
                 "&:hover .zoom-hint": { opacity: 1 },
               }}
             >
-              <CardMedia
-                component="img"
-                image={images![imgIdx]}
+              <Image
+                src={images![imgIdx]}
                 alt={`${title} preview ${imgIdx + 1}`}
-                sx={{
-                  height: 200,
-                  objectFit: "cover",
-                  borderBottom: `1px solid ${theme.palette.divider}`,
-                  transition: "opacity 0.3s ease",
-                }}
+                fill // fills the parent Box
+                sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 369px"
+                style={{ objectFit: "cover" }}
+                priority={imgIdx === 0}
               />
 
               <Box
@@ -397,17 +395,15 @@ export default function ProjectCard({
           </IconButton>
 
           <DialogContent sx={{ p: 0, position: "relative", lineHeight: 0 }}>
-            <Box
-              component="img"
-              src={images![imgIdx]}
-              alt={`${title} ${imgIdx + 1}`}
-              sx={{
-                width: "100%",
-                maxHeight: "85vh",
-                objectFit: "contain",
-                display: "block",
-              }}
-            />
+            <Box sx={{ position: "relative", width: "100%", height: "85vh" }}>
+              <Image
+                src={images![imgIdx]}
+                alt={`${title} preview ${imgIdx + 1}`}
+                fill
+                sizes="100vw"
+                style={{ objectFit: "contain" }}
+              />
+            </Box>
 
             {images!.length > 1 && (
               <>
