@@ -153,9 +153,20 @@ export const en: TranslationSchema = {
   },
 
   experienceItems: {
+    "mcs-ironhack": {
+      title: "MCS <> Ironhack",
+      subtitle: "CRM Developer",
+      year: "April 2026 - Present",
+      highlights: [
+        "Developing and customizing solutions on Microsoft Dynamics 365, configuring entities, forms, views, and business rules to support client relationship workflows.",
+        "Building client-side automation logic using JavaScript and the Dynamics 365 Client API, extending form behavior and enforcing business process rules.",
+        "Implementing Power Automate flows to streamline operations across sales, marketing, and service processes within the Dynamics ecosystem.",
+      ],
+    },
     "boston-scientific": {
       title: "Boston Scientific – Ingevity Area",
       subtitle: "Manufacturer",
+      year: "September 2025 – April 2026",
       highlights: [
         "Executed manufacturing operations following Global SOPs and Good Documentation Practices (GDP) under FDA 21 CFR Part 11 compliance standards.",
         "Operated and monitored MES (Manufacturing Execution System) and PIA (Process Integrated Automation) to maintain traceability, process control, and batch integrity.",
@@ -165,6 +176,7 @@ export const en: TranslationSchema = {
     "pet-register": {
       title: "Pet Register - Zeta Minus One",
       subtitle: "Frontend Developer",
+      year: "August 2024 – December 2024",
       highlights: [
         "Built responsive UI flows for pet registration and QR-based retrieval experiences using Next.js.",
         "Implemented subscription and payment-related interfaces integrated with Stripe.",
@@ -174,6 +186,7 @@ export const en: TranslationSchema = {
     "arbol-la-catalana": {
       title: "Árbol La Catalana - Christmas Light Tree System",
       subtitle: "Embedded/IoT",
+      year: "January 2024 – May 2024",
       highlights: [
         "Developed an IoT solution for wireless LED lighting control and monitoring.",
         "Worked with low-power wireless communication concepts and device-to-gateway connectivity.",
@@ -183,6 +196,7 @@ export const en: TranslationSchema = {
     "bright-ce": {
       title: "Microsoft BRIGHT-CE",
       subtitle: "Mentor",
+      year: "October 2023 – May 2024",
       highlights: [
         "Supported community-building initiatives through mentoring and peer guidance.",
         "Collaborated with faculty and program stakeholders to strengthen participation and engagement.",
@@ -192,6 +206,7 @@ export const en: TranslationSchema = {
     "image-stitching": {
       title: "4K Image Stitching Study",
       subtitle: "Embedded Systems",
+      year: "August 2023 – May 2024",
       highlights: [
         "Contributed to an embedded study focused on efficient high-resolution image capture workflows.",
         "Worked on control logic for a pan-tilt mount using stepper-based movement.",
@@ -201,6 +216,7 @@ export const en: TranslationSchema = {
     honeywell: {
       title: "Honeywell Aerospace",
       subtitle: "Software Engineering Intern",
+      year: "June 2023 – August 2023; June 2022 – December 2022",
       highlights: [
         "Contributed to C++ development tasks and collaborated within an Agile team environment.",
         "Supported verification/validation efforts through structured testing practices and documentation.",
@@ -210,6 +226,7 @@ export const en: TranslationSchema = {
     "google-tech-exchange": {
       title: "Google Tech Exchange Program",
       subtitle: "Participant",
+      year: "January 2022 – May 2022",
       highlights: [
         "Strengthened advanced programming fundamentals through intensive coursework and hands-on practice.",
         "Developed leadership and collaboration skills through team-based activities.",
@@ -219,6 +236,7 @@ export const en: TranslationSchema = {
     "solar-car-serrt": {
       title: "Solar Car UPRM (SERRT)",
       subtitle: "Telemetry Member/Co-Leader",
+      year: "September 2020 – March 2022",
       highlights: [
         "Developed Arduino programs to store and analyze telemetry data from solar car sensors.",
         "Built dashboards to visualize sensor data and improve team visibility into system behavior.",

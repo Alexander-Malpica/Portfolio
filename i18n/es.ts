@@ -157,9 +157,20 @@ export const es: TranslationSchema = {
   },
 
   experienceItems: {
+    "mcs-ironhack": {
+      title: "MCS <> Ironhack",
+      subtitle: "CRM Developer",
+      year: "Abril 2026 - Presente",
+      highlights: [
+        "Desarrollando y personalizando soluciones en Microsoft Dynamics 365, configurando entidades, formularios, vistas y reglas de negocio para optimizar flujos de trabajo de relación con clientes.",
+        "Construyendo lógica de automatización del lado del cliente con JavaScript y la Client API de Dynamics 365, extendiendo el comportamiento de formularios y aplicando reglas de procesos de negocio.",
+        "Implementando flujos de Power Automate para agilizar operaciones en los procesos de ventas, marketing y servicio dentro del ecosistema de Dynamics.",
+      ],
+    },
     "boston-scientific": {
       title: "Boston Scientific – Ingevity Area",
       subtitle: "Manufacturero",
+      year: "Septiembre 2025 – Abril 2026",
       highlights: [
         "Ejecuté operaciones de manufactura siguiendo SOPs globales y Buenas Prácticas de Documentación (GDP) bajo los estándares de cumplimiento FDA 21 CFR Part 11.",
         "Operé y monitorié el MES (Manufacturing Execution System) y PIA (Process Integrated Automation) para garantizar trazabilidad, control de procesos e integridad de lotes.",
@@ -169,6 +180,7 @@ export const es: TranslationSchema = {
     "pet-register": {
       title: "Pet Register - Zeta Minus One",
       subtitle: "Desarrollador Frontend",
+      year: "Agosto 2024 – Diciembre 2024",
       highlights: [
         "Construí flujos de interfaz responsivos para registro de mascotas y recuperación de información mediante QR usando Next.js.",
         "Implementé interfaces relacionadas con suscripciones y pagos integradas con Stripe.",
@@ -178,6 +190,7 @@ export const es: TranslationSchema = {
     "arbol-la-catalana": {
       title: "Árbol La Catalana - Christmas Light Tree System",
       subtitle: "Embedded/IoT",
+      year: "Enero 2024 – Mayo 2024",
       highlights: [
         "Desarrollé una solución IoT para control y monitoreo inalámbrico de iluminación LED.",
         "Trabajé con conceptos de comunicación inalámbrica de bajo consumo y conectividad dispositivo-gateway.",
@@ -187,6 +200,7 @@ export const es: TranslationSchema = {
     "bright-ce": {
       title: "Microsoft BRIGHT-CE",
       subtitle: "Mentor",
+      year: "Octubre 2023 – Mayo 2024",
       highlights: [
         "Apoyé iniciativas de comunidad a través de mentoría y guía entre pares.",
         "Colaboré con facultad y stakeholders del programa para fortalecer participación e involucramiento.",
@@ -196,6 +210,7 @@ export const es: TranslationSchema = {
     "image-stitching": {
       title: "Estudio de Estrategias Stitching de Imágenes 4K",
       subtitle: "Sistemas Embebidos",
+      year: "Agosto 2023 – Mayo 2024",
       highlights: [
         "Contribuí a un estudio embebido enfocado en flujos eficientes de captura de imágenes de alta resolución.",
         "Trabajé en lógica de control para una base pan-tilt con movimiento por stepper.",
@@ -205,6 +220,7 @@ export const es: TranslationSchema = {
     honeywell: {
       title: "Honeywell Aerospace",
       subtitle: "Internado de Ingeniería de Software",
+      year: "Junio 2023 – Agosto 2023; Junio 2022 – Diciembre 2022",
       highlights: [
         "Contribuí a tareas de desarrollo en C++ y colaboré dentro de un entorno Agile.",
         "Apoyé esfuerzos de verificación/validación mediante pruebas estructuradas y documentación.",
@@ -214,6 +230,7 @@ export const es: TranslationSchema = {
     "google-tech-exchange": {
       title: "Google Tech Exchange Program",
       subtitle: "Participante",
+      year: "Enero 2022 – Mayo 2022",
       highlights: [
         "Fortalecí fundamentos avanzados de programación mediante coursework intensivo y práctica hands-on.",
         "Desarrollé liderazgo y colaboración a través de actividades en equipo.",
@@ -223,6 +240,7 @@ export const es: TranslationSchema = {
     "solar-car-serrt": {
       title: "Solar Car UPRM (SERRT)",
       subtitle: "Miembro/Co-Líder de Telemetría",
+      year: "Septiembre 2020 – Marzo 2022",
       highlights: [
         "Desarrollé programas en Arduino para almacenar y analizar datos de telemetría de sensores del carro solar.",
         "Construí dashboards para visualizar datos de sensores y mejorar la visibilidad del equipo sobre el sistema.",

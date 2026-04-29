@@ -18,7 +18,6 @@ export interface Project {
 
 export interface ExperienceItem {
   id: string;
-  year: string;
   tech?: string[];
 }
 

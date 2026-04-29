@@ -125,7 +125,7 @@ export default function ExperiencePage() {
                       </Typography>
 
                       <Typography variant="body2" color="text.secondary">
-                        {item.year}
+                        {meta.year}
                       </Typography>
                     </Stack>
 

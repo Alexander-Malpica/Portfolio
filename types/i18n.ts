@@ -116,6 +116,7 @@ export interface TranslationSchema {
     {
       title: string;
       subtitle: string;
+      year: string;
       highlights: string[];
     }
   >;
